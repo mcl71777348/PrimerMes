@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz día mi amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: rgba(0,0,0,1);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .palabra {
+      position: absolute;
+      top: -50px;
+      color: white;
+      font-weight: bold;
+      animation: caer 5s linear forwards;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  .corazon {
+  position: absolute;
+  top: -50px;
+  color: #ff4d6d;
+  font-size: 24px;
+  user-select: none;
+  pointer-events: none;
+  animation: caerCorazon 5s linear forwards;
+}
+
+@keyframes caerCorazon {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+  .carta-contenedor {
+  perspective: 1000px;
+  width: 800px;
+  height: 700px; 
+  cursor: pointer;
+  z-index: 10;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.carta-flip {
+  width: 100%;
+  height: 100%;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.carta-contenedor.girada .carta-flip {
+  transform: rotateY(180deg);
+}
+
+.cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: rgba(100, 0, 0, 0.6);
+  border-radius: 15px;
+  padding: 20px;
+  color: white;
+  font-family: 'Times New Roman', monospace;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.carta-frontal {
+  z-index: 2;
+}
+
+.carta-trasera {
+  transform: rotateY(180deg);
+}
+  .cara h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+.cara p {
+  font-size: 2em;
+  line-height: 1.5;
+}
+  </style>
+</head>
+<body>
+  <div class="carta-contenedor" onclick="this.classList.toggle('girada')">
+  <div class="carta-flip">
+    <div class="cara carta-frontal">
+      <h1>Para mi Karlita🌹</h1>
+      <p>Mi amor, tengo algo para ti...</p>
+    </div>
+    <div class="cara carta-trasera">
+      <h1>Feliz día mi amor💗 01/08</h1>
+      <p>
+        Quiero recordarte que día a día me haces muy feliz, en poco tiempo pasaste a ser 
+        una parte muy importante de mi vida, vida que quiero compartir solo contigo💗
+        Me encanta que seas mi novia y siempre te recordaré que...
+        <br><br><strong>TE AMO</strong> con todo mi corazón.<br>Psdt: Ya quiero verte de nuevo mi amor
+        te extraño mucho :'
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const frases = ["bonita", "preciosa", "mi Karlita", "TE AMO", "🦆la vida", "Soy tuyo", "Me haces feliz", "Me encantas"];
+
+  function crearPalabra() {
+    const palabra = document.createElement("div");
+    palabra.classList.add("palabra");
+    palabra.innerText = frases[Math.floor(Math.random() * frases.length)];
+
+    palabra.style.left = Math.random() * 100 + "vw";
+    palabra.style.fontSize = (Math.random() * 35 + 24) + "px";
+    palabra.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(palabra);
+
+    setTimeout(() => {
+      palabra.remove();
+    }, 6000);
+  }
+
+  setInterval(crearPalabra, 200);
+  
+  function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.innerText = "💗";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.fontSize = (Math.random() * 40 + 20) + "px";
+  corazon.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(corazon);
+  setTimeout(() => corazon.remove(), 10000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensaje de Amor Mejorado</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to bottom, #ffebf5, #ffe6f0);
+      font-family: 'Arial', sans-serif;
+      flex-direction: column;
+    }
+
+    #mensaje {
+      display: none;
+      font-size: 28px;
+      color: #ff1493;
+      margin-top: 20px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 20px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background-color: #ff1493;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="mostrarMensaje()">Mostrar mensaje de amor</button>
+  <div id="mensaje"></div>
+
+  <script>
+    const mensajes = [
+      "Eres el amor de mi vida 💗",
+      "Contigo, mi mundo es perfecto ✨",
+      "Mi corazón late solo por ti ❤️",
+      "A tu lado aprendí qué es el amor verdadero 🌹",
+      "Tú + yo = felicidad infinita 💕"
+    ];
+
+    function mostrarMensaje() {
+      const mensajeDiv = document.getElementById('mensaje');
+      // Escoger un mensaje aleatorio
+      const mensaje = mensajes[Math.floor(Math.random() * mensajes.length)];
+      mensajeDiv.textContent = mensaje;
+
+      // Mostrar con efecto fade-in
+      mensajeDiv.style.display = 'block';
+      mensajeDiv.style.opacity = 1;
+
+      // Desaparecer con fade-out después de 3 segundos
+      setTimeout(() => {
+        mensajeDiv.style.opacity = 0;
+        setTimeout(() => {
+          mensajeDiv.style.display = 'none';
+        }, 1000); // espera 1 segundo para ocultar el div después del fade-out
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

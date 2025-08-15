@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para mi preciosa💗</title>
+  <style>
+    body {
+      background-color: #f1dfe6;
+      border: 5px dotted #cd4c77;
+      margin: 10px;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+    }
+
+    .Entrada {
+      color: #e91e63;
+      font-size: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    .boton {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .boton button {
+      padding: 14px 28px;
+      font-size: 18px;
+      width: 200px;
+      background-color: white;
+      border: 2px solid #e91e63;
+      color: #e91e63;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .boton button:hover {
+      background-color: #ffe0ef;
+      transform: scale(1.05);
+    }
+
+    #carta{
+        display: none;
+        font-size: 20px;
+        font-family:cursive;
+        color: rgb(227, 51, 98);
+        background-color: whitesmoke;
+        border-radius: 15px;
+        text-align: center;
+
+    }
+
+    .respuesta{
+      display: none;
+      font-size: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .boton2 button {
+      padding: 5px 10px;
+      font-size: 15px;
+      width: 50px;
+      background-color: white;
+      border: 2px solid #e91e63;
+      color: #e91e63;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .boton2 button:hover {
+      background-color: #ffe0ef;
+      transform: scale(1.05);
+    }
+
+    .boton3{
+      padding: 10px 20px;
+      font-size: 15px;
+      width: 100px;
+      background-color: white;
+      border: 2px solid #e91e63;
+      color: #e91e63;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .boton2 button:hover {
+      background-color: #ffe0ef;
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="Entrada" id ="Entrada">
+    <h1>Mi amor <br> 
+      tengo algo <br>
+      que <br>
+      decirte ...</h1>
+  </div>
+  
+  <div class="boton" id="buton">
+    <button onclick="mostrar()">Haz click aquí💌</button>
+  </div>
+
+  <div id = "carta">
+    Bien sabes que me encanta todo de ti💗.<br>
+    Cada momento que pasamos juntos es especial. <br>
+    Me relajo, disfruto y me enamoro cada vez más. <br>
+    Estoy seguro de lo que quiero y te quiero a ti. <br>
+    Y me pregunto si... <br><br>
+    
+    <button class = "boton3" onclick="pregunta()">Continuar💘</button>
+  </div>
+
+  <div id ="respuesta" class ="respuesta">
+    <h2 style="color: rgb(188, 29, 74)">Puedo ser tu novio?😘</h2>
+    <div class="boton2">
+        <button onclick="happy()">Si</button>
+        o  
+        <button onclick="happy()">Yes</button>
+    </div>
+    <br>
+    <img src="https://www.razon.com.mx/resizer/v2/7P6QKZB5XZFYFAJ6GJCWNGI43I.jpeg?auth=3bd656d9cccfdf265ad3a8b60ffdcb4202330496ab17b7c66b968bc8f4c5fa2a&smart=true&quality=70&width=1200&height=800" width="200px">
+  </div>
+
+  <script>
+    function mostrar(){
+        document.getElementById("Entrada").style.display = "none";
+        document.getElementById("buton").style.display = "none";
+        document.getElementById("carta").style.display = "block";
+    }
+
+    function pregunta(){
+      document.getElementById("carta").style.display = "none";
+      document.getElementById("respuesta").style.display = "block";
+    }
+
+    function happy(){
+        location.href = "https://open.spotify.com/playlist/0TH0A55MgpHtCG51tReTOI?si=710730cb78c743f6"
+    }
+  </script>
+</body>
+</html>
